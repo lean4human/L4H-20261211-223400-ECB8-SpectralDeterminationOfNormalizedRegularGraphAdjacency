@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A simple graph of positive degree has at least two vertices. The largest available degree is one less than the order, by the zero diagonal.",
+      "clause": "regular-graph",
+      "conclusion": "The normalized-matrix implication is required separately for each graph and positive degree covered by these universal inputs.",
+      "definitions": "Symmetry, zero diagonal, and zero-one entries encode a simple undirected graph. Each adjacency row sum counts its neighbors.",
+      "dependencies": "The finite index type supplies the vertex labels, and finite sums in Mathlib compute the row degrees.",
+      "hypotheses": "The common real row sum is the natural degree cast to the reals. Together with the adjacency conditions this is exactly regularity.",
+      "nonvacuity": "The single edge on two vertices gives a symmetric zero-one matrix with zero diagonal and common row sum one.",
+      "quantifiers": "The target takes every natural vertex count of at least two, every positive natural degree, and every adjacency matrix of that order.",
+      "scope_and_credit": "Mourad and Abbas define adjacency and regularity on printed page nine and ask Question One for regular graphs on page ten. Connectedness is unrestricted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparator ranges over both connected and disconnected simple graphs. Its degree need not be guarded because the source graph definition quantifies over all simple cospectral graphs.",
+      "clause": "graph-spectral-determination",
+      "conclusion": "The source requires graph isomorphism, which is simultaneous relabeling of both adjacency indices and is expressed by permutation similarity.",
+      "definitions": "An adjacency spectrum counts eigenvalues with multiplicity. Real symmetric matrices of the same order are ordinarily similar exactly when those spectra agree.",
+      "dependencies": "The real symmetric spectral theorem justifies using ordinary similarity for equality of adjacency spectra, and finite permutation matrices encode vertex relabeling.",
+      "hypotheses": "The graph competitor has symmetric zero-one adjacency with zero diagonal and is similar to the original adjacency. Its order is already determined by the spectrum.",
+      "nonvacuity": "The original adjacency matrix is a competitor via identity similarity. For the single-edge graph its two eigenvalues also distinguish it from the edgeless graph of order two.",
+      "quantifiers": "For each candidate graph, every simple adjacency matrix of the same order is tested, with a permutation witness allowed to depend on the competitor.",
+      "scope_and_credit": "This is the definition of a spectrally determined graph on printed page nine and the graph-side hypothesis in the authors’ first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison class admits zero entries and also admits nonnegative fractional entries. A trace restriction on competitors is unnecessary because trace is invariant under similarity.",
+      "clause": "symmetric-doubly-stochastic-class",
+      "conclusion": "Membership in the symmetric doubly stochastic class is asserted for the normalized matrix and used as a premise for each competitor.",
+      "definitions": "Doubly stochastic means entrywise nonnegative with every row and column sum one. The conjunction with symmetry selects the symmetric class from Section One.",
+      "dependencies": "The Mathlib doubly stochastic predicate supplies nonnegativity and both unit-sum conditions. Symmetry is asserted explicitly.",
+      "hypotheses": "Each comparison matrix is real, square and symmetric, with the indicated row sums, column sums and signs. Ordinary similarity is imposed separately.",
+      "nonvacuity": "The identity belongs to the symmetric doubly stochastic class at every admissible order. The normalized adjacency belongs for each graph satisfying regularity.",
+      "quantifiers": "The predicate is evaluated on matrices of the selected real square order. Every competitor satisfying this predicate enters the spectral comparison.",
+      "scope_and_credit": "The class is the full symmetric class defined by Mourad and Abbas on printed page one and used for spectral determination on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive degree makes normalization defined. Symmetry transfers the unit row sums to column sums. Zero trace follows from the diagonal and propagates to each similar competitor.",
+      "clause": "normalized-spectral-implication",
+      "conclusion": "The target asserts the normalized adjacency is in the class and asks that every similar member be permutation similar to it. This is the graph-to-matrix direction of Question One.",
+      "definitions": "The normalized adjacency is the entire adjacency matrix multiplied by the reciprocal of the degree. Similarity represents equality of the spectra of the two symmetric real matrices.",
+      "dependencies": "Normalization uses real scalar multiplication. The spectral theorem and invariance of eigenvalue multiplicities under ordinary similarity justify the comparison.",
+      "hypotheses": "The starting graph is regular of positive degree and is determined by adjacency spectrum. The competing matrix satisfies the full symmetric doubly stochastic predicate and the similarity premise.",
+      "nonvacuity": "The normalized single-edge adjacency fulfills the membership premise, and it is similar to itself. Matrix competition therefore has an instance under actual graph hypotheses.",
+      "quantifiers": "After the graph hypotheses, the conclusion ranges over every symmetric doubly stochastic matrix of the same order and quantifies a permutation for each similar competitor.",
+      "scope_and_credit": "Question One is explicitly posed by Mourad and Abbas on printed page ten. Section Four explains the equivalent scaling to matrices whose row and column sums are the degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity permutation witnesses the equality for equal matrices. Transpose is the inverse of every real permutation matrix, so its orientation agrees with the source.",
+      "clause": "permutation-conjugacy",
+      "conclusion": "The displayed equality writes the competitor as the permutation conjugate of the normalized adjacency matrix in the same multiplication order as Lean.",
+      "definitions": "Permutation similarity means multiplying on the left by the transpose of the permutation matrix and on the right by that matrix.",
+      "dependencies": "The target uses the Mathlib permutation matrix associated to a finite equivalence, ordinary matrix multiplication, and transpose.",
+      "hypotheses": "The compared matrices have the same order. The isomorphism and spectral predicates supply the relevant premises in the graph and matrix comparisons.",
+      "nonvacuity": "Taking the normalized adjacency itself as competitor gives the stated equality with the identity permutation at every valid graph input.",
+      "quantifiers": "The source asks for some permutation matrix for each qualifying competitor. Lean quantifies a permutation of the common finite index set.",
+      "scope_and_credit": "The authors give this formula on printed page two and use permutation similarity for graph isomorphism in Section Four. The same relation expresses the answer requested in Question One.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "41ca85d987ebe2d586c22bf4565792d0a359fea4003a8ec7e8f910ccce84751c",
+  "repository": "lean4human/L4H-20261211-223400-ECB8-SpectralDeterminationOfNormalizedRegularGraphAdjacency",
+  "reviewer_operation": "site-review-i5AKO8bQWZen1Rbm7i3YTfynNfod-EXm1RZ6JHienMo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first numbered question in Section Five at printed page ten asks precisely for the implication from adjacency spectral determination of a positive-degree regular simple graph to spectral determination of its normalized adjacency in the symmetric doubly stochastic class. The five clauses cover the domain and regularity, graph-side spectral hypothesis, matrix class, normalized matrix-side quantification, and permutation-conjugacy conclusion. The normalization guarantees class membership by regularity and symmetry. The second question concerns classification at trace zero, and Conjecture Five dot One concerns a positive-trace necessary condition. Both have separate statements in the source.",
+  "source_digest": "f41348c1ae11ce076fc4ee973b2f55f9cdc5da6663137acf052f0e703dbefef1",
+  "target_id": "proposition"
+}

@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ and $k\\ge 1$ be integers, and let $G$ be a simple $k$-regular graph on $n$ vertices with adjacency matrix $A(G)$.",
+      "id": "regular-graph",
+      "lean_fragment": "  ∀ n k : ℕ, 2 ≤ n → 0 < k →\n    let isAdjacencyMatrix (M : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n      M.IsSymm ∧ (∀ i, M i i = 0) ∧ (∀ i j, M i j = 0 ∨ M i j = 1)\n    let isPermutationSimilar (M N : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n      ∃ σ : Equiv.Perm (Fin n),\n        N = (σ.permMatrix ℝ).transpose * M * σ.permMatrix ℝ\n    let isSymmetricDoublyStochastic (M : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n      M ∈ doublyStochastic ℝ (Fin n) ∧ M.IsSymm\n    ∀ A : Matrix (Fin n) (Fin n) ℝ,\n      isAdjacencyMatrix A →\n      (∀ i, Finset.sum Finset.univ (fun j => A i j) = (k : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose every simple graph with the same adjacency spectrum as $G$ is isomorphic to $G$.",
+      "id": "graph-spectral-determination",
+      "lean_fragment": "      (∀ H : Matrix (Fin n) (Fin n) ℝ,\n        isAdjacencyMatrix H → IsConj A H → isPermutationSimilar A H) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A real matrix is doubly stochastic if its entries are nonnegative and each row and each column sums to one.",
+      "id": "symmetric-doubly-stochastic-class",
+      "lean_fragment": "    let isSymmetricDoublyStochastic (M : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n      M ∈ doublyStochastic ℝ (Fin n) ∧ M.IsSymm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real symmetric doubly stochastic matrix $B$ of order $n$ with the same spectrum as $\\frac{1}{k}A(G)$, must there exist a permutation matrix $P$ such that",
+      "id": "normalized-spectral-implication",
+      "lean_fragment": "      let normalized : Matrix (Fin n) (Fin n) ℝ := (1 / (k : ℝ)) • A\n      isSymmetricDoublyStochastic normalized ∧\n        ∀ B : Matrix (Fin n) (Fin n) ℝ,\n          isSymmetricDoublyStochastic B →\n          IsConj normalized B →\n          isPermutationSimilar normalized B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real symmetric doubly stochastic matrix $B$ of order $n$ with the same spectrum as $\\frac{1}{k}A(G)$, must there exist a permutation matrix $P$ such that\n$$\nB=P^{\\mathsf T}\\bigl(\\tfrac{1}{k}A(G)\\bigr)P?\n$$",
+      "id": "permutation-conjugacy",
+      "lean_fragment": "    let isPermutationSimilar (M N : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n      ∃ σ : Equiv.Perm (Fin n),\n        N = (σ.permMatrix ℝ).transpose * M * σ.permMatrix ℝ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-58e36e2d0b7c1d390dd5fbf79d2cdda062727538",
+  "reading": {
+    "en": {
+      "contribution": "The formalization represents simple regular graphs by real adjacency matrices and expresses spectral determination through similarity and permutation conjugacy. The comparison ranges over the full symmetric doubly stochastic class at the same order.",
+      "credit": "Bassam Mourad and Hassan Abbas posed this question in the first arXiv version of their paper on symmetric doubly stochastic matrices determined by their spectra, in the first question of Section Five on printed page ten.",
+      "motivation": "A graph can be uniquely identified by its adjacency spectrum among simple graphs. This question asks whether the same uniqueness survives after normalization when all symmetric doubly stochastic matrices are allowed as competitors.",
+      "statement": "Let $n\\ge 2$ and $k\\ge 1$ be integers, and let $G$ be a simple $k$-regular graph on $n$ vertices with adjacency matrix $A(G)$. Suppose every simple graph with the same adjacency spectrum as $G$ is isomorphic to $G$.\n\nFor every real symmetric doubly stochastic matrix $B$ of order $n$ with the same spectrum as $\\frac{1}{k}A(G)$, must there exist a permutation matrix $P$ such that\n$$\nB=P^{\\mathsf T}\\bigl(\\tfrac{1}{k}A(G)\\bigr)P?\n$$",
+      "title": "Spectral determination of normalized adjacency matrices of regular graphs"
+    },
+    "zh": {
+      "contribution": "形式化以实邻接矩阵表示简单正则图，并用矩阵相似和置换共轭表达谱确定性。比较对象涵盖同阶的全部实对称双随机矩阵。",
+      "credit": "巴萨姆·穆拉德和哈桑·阿巴斯在《由谱确定的对称双随机矩阵》的 arXiv 第一版中提出此问，原题位于印刷第十页第五节第一问。",
+      "motivation": "简单图的邻接谱有时可以唯一确定其同构类。这个问题考察邻接矩阵按度数归一化后，在整个对称双随机矩阵类中是否仍有这种唯一性。",
+      "statement": "设 $n\\ge 2$ 和 $k\\ge 1$ 为整数，$G$ 是一个有 $n$ 个顶点的 $k$ 正则简单图，邻接矩阵为 $A(G)$。假设凡与 $G$ 的邻接谱相同的简单图都与 $G$ 同构。\n\n对于每个与 $\\frac{1}{k}A(G)$ 同谱的 $n$ 阶实对称双随机矩阵 $B$，是否必有一个置换矩阵 $P$，使得\n$$\nB=P^{\\mathsf T}\\bigl(\\tfrac{1}{k}A(G)\\bigr)P?\n$$",
+      "title": "正则图归一化邻接矩阵的谱确定性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-223400-ECB8-SpectralDeterminationOfNormalizedRegularGraphAdjacency",
+  "review_scope": {
+    "boundary_cases": "Positive degree is required to divide by the degree and forces at least two vertices. Degree above the available number of neighbors makes the hypotheses impossible. The degree-one case and disconnected regular graphs are included.",
+    "correspondence": {
+      "conclusion": "For every real symmetric doubly stochastic competitor with the same spectrum as the normalized adjacency matrix, a permutation matrix gives the stated conjugacy. The normalized matrix itself belongs to that comparison class.",
+      "correspondence": "Real symmetric matrices are similar exactly when they have the same eigenvalues with multiplicity. Relabeling vertices is the same as simultaneous permutation of rows and columns.",
+      "definitions": "Section Four defines graph spectral determination using adjacency eigenvalues with multiplicity. Section One defines doubly stochastic matrices and matrix spectral determination via permutation similarity.",
+      "hypotheses": "The graph is simple and regular of positive degree. Every simple graph with the same adjacency spectrum must be isomorphic to it. The target encodes these conditions by adjacency entries, regular row sums, and the graph comparison over all adjacency matrices.",
+      "reviewer": "site-review-i5AKO8bQWZen1Rbm7i3YTfynNfod-EXm1RZ6JHienMo",
+      "scope": "The recorded target is the first independently posed question in Section Five. Its statement includes comparison with the entire symmetric doubly stochastic class at the fixed matrix order.",
+      "source_statement": "In the first question of Section Five, Mourad and Abbas ask whether the normalized adjacency matrix of every spectrally determined regular graph is spectrally determined in the symmetric doubly stochastic class."
+    },
+    "dependencies": "The target imports Mathlib. Symmetric real similarity, the adjacency encoding, finite row sums, and permutation matrices give the source correspondence, which uses the paper definitions in Sections One and Four.",
+    "domains": "The order and regular degree are natural numbers. The graph is represented on a finite vertex index set and all adjacency and competitor matrices have real entries at that order.",
+    "nonvacuity": "The graph on two vertices with one edge satisfies the graph hypothesis. Its normalized adjacency also belongs to the comparison class and can be used as a competitor with itself.",
+    "preparer": "site-publication-58e36e2d0b7c1d390dd5fbf79d2cdda062727538",
+    "reviewer": "site-review-i5AKO8bQWZen1Rbm7i3YTfynNfod-EXm1RZ6JHienMo",
+    "source_sha256": "f41348c1ae11ce076fc4ee973b2f55f9cdc5da6663137acf052f0e703dbefef1",
+    "target_digest": "03e965725414332419efd801cb78ed66bf5a77d40a6b72aacff54ec44c0bd9ca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bassam Mourad",
+      "Hassan Abbas"
+    ],
+    "locator": "Section Five, Question One, printed page ten",
+    "path": "README.md",
+    "prior_credit": "Bassam Mourad and Hassan Abbas pose the question in the first arXiv version of their paper.",
+    "revision": "58e36e2d0b7c1d390dd5fbf79d2cdda062727538",
+    "sha256": "f41348c1ae11ce076fc4ee973b2f55f9cdc5da6663137acf052f0e703dbefef1"
+  },
+  "source_digest": "f41348c1ae11ce076fc4ee973b2f55f9cdc5da6663137acf052f0e703dbefef1",
+  "sources": {
+    "README.md": {
+      "sha256": "f41348c1ae11ce076fc4ee973b2f55f9cdc5da6663137acf052f0e703dbefef1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 2 ≤ n → 0 < k →\n    let isAdjacencyMatrix (M : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n      M.IsSymm ∧ (∀ i, M i i = 0) ∧ (∀ i j, M i j = 0 ∨ M i j = 1)\n    let isPermutationSimilar (M N : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n      ∃ σ : Equiv.Perm (Fin n),\n        N = (σ.permMatrix ℝ).transpose * M * σ.permMatrix ℝ\n    let isSymmetricDoublyStochastic (M : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n      M ∈ doublyStochastic ℝ (Fin n) ∧ M.IsSymm\n    ∀ A : Matrix (Fin n) (Fin n) ℝ,\n      isAdjacencyMatrix A →\n      (∀ i, Finset.sum Finset.univ (fun j => A i j) = (k : ℝ)) →\n      (∀ H : Matrix (Fin n) (Fin n) ℝ,\n        isAdjacencyMatrix H → IsConj A H → isPermutationSimilar A H) →\n      let normalized : Matrix (Fin n) (Fin n) ℝ := (1 / (k : ℝ)) • A\n      isSymmetricDoublyStochastic normalized ∧\n        ∀ B : Matrix (Fin n) (Fin n) ℝ,\n          isSymmetricDoublyStochastic B →\n          IsConj normalized B →\n          isPermutationSimilar normalized B\n",
+    "state": "preparing",
+    "target_digest": "03e965725414332419efd801cb78ed66bf5a77d40a6b72aacff54ec44c0bd9ca"
+  },
+  "target_id": "proposition"
+}
