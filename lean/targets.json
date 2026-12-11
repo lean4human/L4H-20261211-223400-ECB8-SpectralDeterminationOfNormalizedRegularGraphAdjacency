@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-223400-ECB8-SpectralDeterminationOfNormalizedRegularGraphAdjacency",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 2$ and $k\\ge 1$ be integers, and let $G$ be a simple $k$-regular graph on $n$ vertices with adjacency matrix $A(G)$. Suppose every simple graph with the same adjacency spectrum as $G$ is isomorphic to $G$.\n\nFor every real symmetric doubly stochastic matrix $B$ of order $n$ with the same spectrum as $\\frac{1}{k}A(G)$, must there exist a permutation matrix $P$ such that\n$$\nB=P^{\\mathsf T}\\bigl(\\tfrac{1}{k}A(G)\\bigr)P?\n$$",
+          "title": "Spectral determination of normalized adjacency matrices of regular graphs",
+          "value": "The question asks whether adjacency spectral determination of a regular graph carries over to its normalized adjacency matrix in the full class of symmetric doubly stochastic matrices."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 2$ 和 $k\\ge 1$ 为整数，$G$ 是一个有 $n$ 个顶点的 $k$ 正则简单图，邻接矩阵为 $A(G)$。假设凡与 $G$ 的邻接谱相同的简单图都与 $G$ 同构。\n\n对于每个与 $\\frac{1}{k}A(G)$ 同谱的 $n$ 阶实对称双随机矩阵 $B$，是否必有一个置换矩阵 $P$，使得\n$$\nB=P^{\\mathsf T}\\bigl(\\tfrac{1}{k}A(G)\\bigr)P?\n$$",
+          "title": "正则图归一化邻接矩阵的谱确定性",
+          "value": "此问考察正则图的邻接谱确定性能否推广到整个对称双随机矩阵类中的归一化邻接矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bassam Mourad",
+          "Hassan Abbas"
+        ],
+        "locator": "Section Five, Question One, printed page ten",
+        "path": "README.md",
+        "prior_credit": "Bassam Mourad and Hassan Abbas pose the question in the first arXiv version of their paper.",
+        "revision": "58e36e2d0b7c1d390dd5fbf79d2cdda062727538",
+        "sha256": "f41348c1ae11ce076fc4ee973b2f55f9cdc5da6663137acf052f0e703dbefef1"
+      },
+      "state": "preparing",
+      "target_digest": "03e965725414332419efd801cb78ed66bf5a77d40a6b72aacff54ec44c0bd9ca"
+    }
+  }
 }
