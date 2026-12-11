@@ -24,6 +24,30 @@
           "value": "此问考察正则图的邻接谱确定性能否推广到整个对称双随机矩阵类中的归一化邻接矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive degree is required to divide by the degree and forces at least two vertices. Degree above the available number of neighbors makes the hypotheses impossible. The degree-one case and disconnected regular graphs are included.",
+        "correspondence": {
+          "conclusion": "For every real symmetric doubly stochastic competitor with the same spectrum as the normalized adjacency matrix, a permutation matrix gives the stated conjugacy. The normalized matrix itself belongs to that comparison class.",
+          "correspondence": "Real symmetric matrices are similar exactly when they have the same eigenvalues with multiplicity. Relabeling vertices is the same as simultaneous permutation of rows and columns.",
+          "definitions": "Section Four defines graph spectral determination using adjacency eigenvalues with multiplicity. Section One defines doubly stochastic matrices and matrix spectral determination via permutation similarity.",
+          "hypotheses": "The graph is simple and regular of positive degree. Every simple graph with the same adjacency spectrum must be isomorphic to it. The target encodes these conditions by adjacency entries, regular row sums, and the graph comparison over all adjacency matrices.",
+          "reviewer": "site-review-i5AKO8bQWZen1Rbm7i3YTfynNfod-EXm1RZ6JHienMo",
+          "scope": "The recorded target is the first independently posed question in Section Five. Its statement includes comparison with the entire symmetric doubly stochastic class at the fixed matrix order.",
+          "source_statement": "In the first question of Section Five, Mourad and Abbas ask whether the normalized adjacency matrix of every spectrally determined regular graph is spectrally determined in the symmetric doubly stochastic class."
+        },
+        "dependencies": "The target imports Mathlib. Symmetric real similarity, the adjacency encoding, finite row sums, and permutation matrices give the source correspondence, which uses the paper definitions in Sections One and Four.",
+        "domains": "The order and regular degree are natural numbers. The graph is represented on a finite vertex index set and all adjacency and competitor matrices have real entries at that order.",
+        "evidence": {
+          "audit_sha256": "59cda64a623b8740d82308c5ae980ca67f9c83696eb77f0020d1a6a559eb4058",
+          "owner_pull_request": 1,
+          "proposal_sha256": "41ca85d987ebe2d586c22bf4565792d0a359fea4003a8ec7e8f910ccce84751c"
+        },
+        "nonvacuity": "The graph on two vertices with one edge satisfies the graph hypothesis. Its normalized adjacency also belongs to the comparison class and can be used as a competitor with itself.",
+        "preparer": "site-publication-58e36e2d0b7c1d390dd5fbf79d2cdda062727538",
+        "reviewer": "site-review-i5AKO8bQWZen1Rbm7i3YTfynNfod-EXm1RZ6JHienMo",
+        "source_sha256": "f41348c1ae11ce076fc4ee973b2f55f9cdc5da6663137acf052f0e703dbefef1",
+        "target_digest": "03e965725414332419efd801cb78ed66bf5a77d40a6b72aacff54ec44c0bd9ca"
+      },
       "source": {
         "authors": [
           "Bassam Mourad",
@@ -35,7 +59,7 @@
         "revision": "58e36e2d0b7c1d390dd5fbf79d2cdda062727538",
         "sha256": "f41348c1ae11ce076fc4ee973b2f55f9cdc5da6663137acf052f0e703dbefef1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "03e965725414332419efd801cb78ed66bf5a77d40a6b72aacff54ec44c0bd9ca"
     }
   }
